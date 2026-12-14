@@ -1,0 +1,148 @@
+/* Prevent scrolling */
+html, body {
+    overflow: hidden;
+}
+
+/* Prevent any text,img etc selection */
+* {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.background {
+    background: 
+    linear-gradient(
+        0deg,
+        #00101b7a 0%,
+        #00101b40 15%,
+        transparent 40%
+    ),
+    radial-gradient(
+        circle 800px at 50% 60%,
+        #090014,
+        #121212
+    );
+    min-height: 100vh;
+    margin: 0;
+}
+
+.space {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    /* purple,blue,pink clouds */
+    background:
+        radial-gradient(
+            ellipse at 25% 35%,
+            rgba(66, 25, 104, 0.2),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 75% 65%,
+            rgba(25, 65, 130, 0.18),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(110, 45, 120, 0.12),
+            transparent 40%
+        );
+
+    filter: blur(35px);
+}
+
+h1 {
+    color: #7e679c62;
+    background: rgba(2, 0, 0, 0.091);
+    -webkit-text-stroke: 0.25px #ffffff1c;
+    border-bottom: 1px solid #0900146e;
+    border-left: 1px solid #0900146e;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+p {
+    color: #78787856;
+    -webkit-text-stroke: 0.25px #ffffff0f;
+}
+
+.tag{
+    display: inline-block;
+    background: rgba(2, 0, 0, 0.091);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #78787856;
+}
+
+/* Center everything and use screen height */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.qr-card {
+    width: 250px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.034);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    /* purple tinted shadow */
+    box-shadow:
+    0 0 30px rgba(104, 56, 159, 0.12),
+    0 15px 40px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    cursor: grab;
+}
+
+.starfield {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    /* stars are right above BG */
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    pointer-events: auto;
+    /* Smooth transition for movement and opacity changes */
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    cursor: pointer;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+/* Make stars twinkle at different times and speeds */
+.star:nth-child(3n) {
+    animation-delay: 1s;
+}
+.star:nth-child(3n + 1) {
+    animation-delay: 1.5s;
+}
+.star:nth-child(3n + 2) {
+    animation-delay: 0.5s;
+}
+.star:nth-child(odd) {
+    animation-duration: 2.5s;
+}
+.star:nth-child(even) {
+    animation-duration: 3.7s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 1;
+    }
+}
